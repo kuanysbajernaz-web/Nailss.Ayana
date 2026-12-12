@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nailss.Ayana — маникюр</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;600;800&display=swap">
+  <style>
+    :root {
+      --cream: #FBF3EC;
+      --powder: #F4CAD3;
+      --rose: #E7A3B6;
+      --deep: #C9708A;
+      --ink: #4A2733;
+      --white: #FFFDFB;
+      --h: 'Cormorant Garamond', Georgia, serif;
+      --b: 'Manrope', system-ui, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 400 16px/1.65 var(--b)
+    }
+
+    a {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--deep);
+      outline-offset: 3px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--h);
+      font-weight: 700;
+      line-height: 1;
+      margin: 0
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 16px 30px;
+      border-radius: 999px;
+      transition: transform .15s, background .15s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--deep)
+    }
+
+    .btn.l {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink)
+    }
+
+    .btn.l:hover {
+      background: var(--ink);
+      color: var(--cream)
+    }
+
+    /* шапка */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 243, 236, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--powder)
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px
+    }
+
+    .nav b {
+      font: 700 26px var(--h)
+    }
+
+    .nav ul {
+      display: none;
+      list-style: none;
+      gap: 26px;
+      margin: 0;
+      padding: 0;
+      font-weight: 600;
+      font-size: 15px
+    }
+
+    .nav ul a {
+      text-decoration: none
+    }
+
+    .nav ul a:hover {
+      color: var(--deep)
+    }
+
+    .nav .btn {
+      padding: 10px 20px;
+      font-size: 14px
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      gap: 30px;
+      padding: 30px 0 56px
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 13vw, 104px);
+      letter-spacing: -.01em
+    }
+
+    .hero h1 i {
+      color: var(--deep);
+      font-weight: 500
+    }
+
+    .hero p {
+      margin: 18px 0 26px;
+      max-width: 28em;
+      font-size: 18px
+    }
+
+    .hero .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .arch {
+      position: relative;
+      aspect-ratio: 4/5;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 999px 999px 28px 28px;
+      background: linear-gradient(160deg, var(--powder), var(--rose));
+      overflow: hidden;
+      display: grid;
+      place-items: center
+    }
+
+    .arch::before {
+      content: "Здесь будет фото Аяны";
+      font: italic 500 28px var(--h);
+      padding: 30px;
+      text-align: center;
+      opacity: .7
+    }
+
+    .arch img,
+    .ph img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .tag {
+      position: absolute;
+      background: var(--white);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(74, 39, 51, .15);
+      z-index: 2
+    }
+
+    .t1 {
+      left: -4px;
+      bottom: 16%
+    }
+
+    .t2 {
+      right: -4px;
+      top: 22%
+    }
+
+    /* строка */
+    .tick {
+      background: var(--powder);
+      overflow: hidden;
+      white-space: nowrap;
+      border-block: 1px solid var(--rose)
+    }
+
+    .tick div {
+      display: inline-block;
+      padding: 10px 0;
+      font: italic 500 26px var(--h);
+      animation: run 26s linear infinite
+    }
+
+    .tick span {
+      margin: 0 22px
+    }
+
+    @keyframes run {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* секции */
+    section {
+      padding: 64px 0
+    }
+
+    h2 {
+      font-size: clamp(40px, 8vw, 66px);
+      margin-bottom: 10px
+    }
+
+    h2 i {
+      color: var(--deep);
+      font-weight: 500
+    }
+
+    .sub {
+      margin: 0 0 32px;
+      max-width: 34em
+    }
+
+    /* услуги */
+    .list {
+      display: grid;
+      gap: 14px
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 22px 24px;
+      border: 1px solid var(--powder)
+    }
+
+    .row h3 {
+      font-size: 28px;
+      margin-bottom: 4px
+    }
+
+    .row p {
+      margin: 0;
+      font-size: 14px;
+      opacity: .8
+    }
+
+    .row .pr {
+      font: 700 26px var(--h);
+      white-space: nowrap;
+      color: var(--deep)
+    }
+
+    /* галерея */
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px
+    }
+
+    .ph {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--powder)
+    }
+
+    .ph:nth-child(3n+2) {
+      background: var(--rose)
+    }
+
+    .ph:nth-child(3n) {
+      background: #EFD9CF
+    }
+
+    .ph:nth-child(1) {
+      grid-column: span 2;
+      aspect-ratio: 2/1
+    }
+
+    .ph.hidden-work {
+      display: none;
+    }
+
+    .gallery-more {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .gallery-more button {
+      cursor: pointer;
+      font: inherit;
+    }
+
+    /* Просмотр фотографии на весь экран */
+    .photo-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      padding: 24px;
+      background: rgba(25, 15, 19, .88);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-view.active {
+      display: flex;
+    }
+
+    .photo-view img {
+      display: block;
+      max-width: min(100%, 1100px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .photo-view .close {
+      position: absolute;
+      top: 14px;
+      right: 24px;
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 44px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .arch img,
+    .ph img {
+      cursor: zoom-in;
+    }
+
+    .ph span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: italic 500 22px var(--h);
+      opacity: .55
+    }
+
+    /* об Аяне */
+    .about {
+      background: var(--powder);
+      border-radius: 44px;
+      padding: 36px 22px;
+      display: grid;
+      gap: 28px
+    }
+
+    .about .arch {
+      border-radius: 28px;
+      max-width: 360px;
+      aspect-ratio: 1
+    }
+
+    .about .arch::before {
+      content: "Фото Аяны за работой"
+    }
+
+    .about p {
+      margin: 0 0 14px
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px
+    }
+
+    .facts div {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 16px 10px;
+      text-align: center
+    }
+
+    .facts b {
+      display: block;
+      font: 700 34px var(--h);
+      color: var(--deep)
+    }
+
+    .facts small {
+      font-size: 12px;
+      line-height: 1.3;
+      display: block
+    }
+
+    /* контакты */
+    .cont {
+      display: grid;
+      gap: 14px
+    }
+
+    .box {
+      background: var(--white);
+      border: 1px solid var(--powder);
+      border-radius: 28px;
+      padding: 26px
+    }
+
+    .box h3 {
+      font-size: 30px;
+      margin-bottom: 10px
+    }
+
+    .box p {
+      margin: 0 0 6px
+    }
+
+    .hours {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--rose);
+      padding: 6px 0
+    }
+
+    .end {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 44px;
+      padding: 52px 22px;
+      margin: 10px 0 40px;
+      text-align: center
+    }
+
+    .end h2 i {
+      color: var(--rose)
+    }
+
+    .end p {
+      margin: 12px 0 26px
+    }
+
+    .end .btn {
+      background: var(--rose);
+      color: var(--ink);
+      margin: 5px
+    }
+
+    .end .btn.l {
+      background: transparent;
+      color: var(--cream);
+      border-color: var(--cream)
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      padding-bottom: 34px;
+      opacity: .7
+    }
+
+    @media(min-width:800px) {
+      .nav ul {
+        display: flex
+      }
+
+      .hero {
+        grid-template-columns: 1.15fr .85fr;
+        align-items: center
+      }
+
+      .gal {
+        grid-template-columns: repeat(4, 1fr)
+      }
+
+      .ph:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 2;
+        aspect-ratio: auto
+      }
+
+      .about {
+        grid-template-columns: .8fr 1.2fr;
+        padding: 48px;
+        align-items: center
+      }
+
+      .cont {
+        grid-template-columns: 1fr 1fr 1fr
+      }
+
+      .wrap {
+        padding: 0 30px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .tick div {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="top">
+    <div class="wrap nav">
+      <b>Nailss.Ayana</b>
+      <ul>
+        <li><a href="#uslugi">Услуги</a></li>
+        <li><a href="#raboty">Работы</a></li>
+        <li><a href="#ayana">Обо мне</a></li>
+        <li><a href="#kontakty">Контакты</a></li>
+      </ul>
+      <a class="btn" data-wa href="#kontakty">Записаться</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Маникюр, который <i>хочется показывать</i></h1>
+        <!-- МОЖНО ПОМЕНЯТЬ ТЕКСТ НИЖЕ -->
+        <p>Меня зовут Аяна. Делаю аккуратный маникюр и дизайн в нежных оттенках, чтобы руки выглядели ухоженно каждый
+          день.</p>
+        <div class="btns"><a class="btn" data-wa href="#kontakty">Записаться</a><a class="btn l" href="#raboty">Смотреть
+            работы</a></div>
+      </div>
+      <div style="position:relative">
+        <!-- ФОТО АЯНЫ: положи файл photos/ayana.jpg -->
+        <div class="arch"><img src="photos/ayana.jpg" alt="Мастер Аяна" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tick" aria-hidden="true">
+    <div>
+      <span>Маникюр</span>•<span>Гель-лак</span>•<span>Наращивание</span>•<span>Дизайн</span>•<span>Маникюр</span>•<span>Гель-лак</span>•<span>Наращивание</span>•<span>Дизайн</span>•
+      <span>Маникюр</span>•<span>Гель-лак</span>•<span>Наращивание</span>•<span>Дизайн</span>•<span>Маникюр</span>•<span>Гель-лак</span>•<span>Наращивание</span>•<span>Дизайн</span>•
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section id="uslugi">
+      <h2>Услуги <i>и цены</i></h2>
+      <p class="sub">Цены указаны от. Точную стоимость Аяна назовёт при записи.</p>
+      <div class="list">
+        <!-- МЕНЯЙ НАЗВАНИЯ, ОПИСАНИЯ И ЦЕНЫ ЗДЕСЬ -->
+        <div class="row">
+          <div>
+            <h3>Классический маникюр</h3>
+            <p>Форма, кутикула, уход за кожей рук</p>
+          </div><span class="pr">от 3 500 ₸</span>
+        </div>
+        <div class="row">
+          <div>
+            <h3>Маникюр с гель-лаком</h3>
+            <p>Выравнивание и покрытие в один тон, до 3 недель</p>
+          </div><span class="pr">от 4 500 ₸</span>
+        </div>
+        <div class="row">
+          <div>
+            <h3>Наращивание</h3>
+            <p>Любая длина и форма: миндаль, квадрат, балерина</p>
+          </div><span class="pr">от 6 000 ₸</span>
+        </div>
+        <div class="row">
+          <div>
+            <h3>Дизайн ногтей</h3>
+            <p>Френч, втирка, стразы, рисунки, объёмные фигурки </p>
+          </div><span class="pr">от 100 ₸</span>
+        </div>
+        <div class="row">
+          <div>
+            <h3>Снятие чужого покрытия</h3>
+            <p>Бережно, без повреждения ногтевой пластины</p>
+          </div><span class="pr">от 1 500 ₸</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="raboty">
+      <h2>Мои <i>работы</i></h2>
+      <p class="sub">Новые работы каждую неделю в Instagram.</p>
+      <div class="gal" id="workGallery">
+        <!-- Первые 5 работ видны сразу: photos/g1.jpg ... g5.jpg -->
+        <div class="ph"><span>Работа 1</span><img src="photos/g1.jpg" alt="Работа Аяны 1" onerror="this.remove()"></div>
+        <div class="ph"><span>Работа 2</span><img src="photos/g2.jpg" alt="Работа Аяны 2" onerror="this.remove()"></div>
+        <div class="ph"><span>Работа 3</span><img src="photos/g3.jpg" alt="Работа Аяны 3" onerror="this.remove()"></div>
+        <div class="ph"><span>Работа 4</span><img src="photos/g4.jpg" alt="Работа Аяны 4" onerror="this.remove()"></div>
+        <div class="ph"><span>Работа 5</span><img src="photos/g5.jpg" alt="Работа Аяны 5" onerror="this.remove()"></div>
+
+        <!-- Ещё 4 работы открываются кнопкой -->
+        <div class="ph hidden-work"><span>Работа 6</span><img src="photos/g6.jpg" alt="Работа Аяны 6"
+            onerror="this.remove()"></div>
+        <div class="ph hidden-work"><span>Работа 7</span><img src="photos/g7.jpg" alt="Работа Аяны 7"
+            onerror="this.remove()"></div>
+        <div class="ph hidden-work"><span>Работа 8</span><img src="photos/g8.jpg" alt="Работа Аяны 8"
+            onerror="this.remove()"></div>
+        <div class="ph hidden-work"><span>Работа 9</span><img src="photos/g9.jpg" alt="Работа Аяны 9"
+            onerror="this.remove()"></div>
+      </div>
+      <div class="gallery-more">
+        <button class="btn l" id="showMoreWorks" type="button">Показать ещё работы</button>
+      </div>
+      <p style="margin-top:22px"><a class="btn l" data-ig href="#">Больше работ в Instagram</a></p>
+    </section>
+
+    <section id="ayana">
+      <div class="about">
+        <div class="arch"><img src="photos/about.jpg" alt="Аяна за работой" onerror="this.remove()"></div>
+        <div>
+          <h2>Привет, <i>я Аяна</i></h2>
+          <!-- РАССКАЖИ О СЕБЕ СВОИМИ СЛОВАМИ -->
+          <p>Я мастер маникюра. Люблю, когда ногти выглядят естественно и аккуратно, поэтому не тороплюсь и внимательно
+            слушаю, чего хочет клиентка.</p>
+          <p>Работаю стерильными инструментами, использую качественные материалы и подбираю форму под вашу руку. Если не
+            знаете, чего хотите, покажу варианты, и мы выберем вместе.</p>
+          <div class="facts">
+            <!-- ЗАМЕНИ ЦИФРЫ НА НАСТОЯЩИЕ -->
+            <div><b>1,5+</b><small>года опыта</small></div>
+            <div><b>250+</b><small>довольных клиенток</small></div>
+            <div><b>100%</b><small>стерильные инструменты</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakty">
+      <h2>Приходи <i>на маникюр</i></h2>
+      <p class="sub">Запись заранее, так что напиши, и Аяна подберёт удобное время.</p>
+      <div class="cont">
+        <div class="box">
+          <h3>Адрес</h3>
+          <p id="addr">Караганда</p>
+          <p><a data-map href="#" style="font-weight:800;color:var(--deep)">Открыть в 2ГИС</a></p>
+        </div>
+        <div class="box">
+          <h3>Часы работы</h3>
+          <!-- ПОМЕНЯЙ ЧАСЫ -->
+          <div class="hours"><span>Без выходных</span><b>8:00–21:00</b></div>
+          <div class="hours"><span>Запись в удобное для вас время</span></b></div>
+
+        </div>
+        <div class="box">
+          <h3>Связь</h3>
+          <p><a data-wa href="#">WhatsApp</a></p>
+          <p><a data-ig href="#">Instagram</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="end">
+      <h2>Запишись <i>сегодня</i></h2>
+      <p>Напиши в WhatsApp, и Аяна предложит свободное время.</p>
+      <a class="btn" data-wa href="#">Написать в WhatsApp</a>
+      <a class="btn l" data-ig href="#">Instagram</a>
+    </div>
+    <footer>Nailss.Ayana</footer>
+  </div>
+
+  <!-- Окно увеличенного просмотра фотографий -->
+  <div class="photo-view" id="photoView" aria-hidden="true">
+    <button class="close" id="closePhoto" type="button" aria-label="Закрыть">&times;</button>
+    <img id="bigPhoto" src="" alt="Увеличенная фотография">
+  </div>
+
+  <script>
+    /* ===== ТВОИ ДАННЫЕ: меняй только эти три строки ===== */
+    var WHATSAPP = '77756424819';      // номер без плюса и пробелов, с кодом страны
+    var INSTAGRAM = 'nailss.ayana';    // ник без @
+    var ADDRESS = 'Караганда, ул. Нуркен Абдирова 41'; // адрес студии
+    var MAPLINK = '';  // по желанию: ссылка на твою студию из 2ГИС (кнопка «Поделиться»). Если пусто, сайт сам найдёт адрес в 2ГИС
+    /* ==================================================== */
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+      a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Здравствуйте! Хочу записаться на маникюр');
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+    document.querySelectorAll('[data-ig]').forEach(function (a) {
+      a.href = 'https://instagram.com/' + INSTAGRAM; a.target = '_blank'; a.rel = 'noopener';
+    });
+    document.querySelectorAll('[data-map]').forEach(function (a) {
+      a.href = MAPLINK || ('https://2gis.kz/astana/search/' + encodeURIComponent(ADDRESS)); a.target = '_blank'; a.rel = 'noopener';
+    });
+    document.getElementById('addr').textContent = ADDRESS;
+
+    // Кнопка показывает ещё 4 фотографии
+    var showMoreButton = document.getElementById('showMoreWorks');
+    showMoreButton.addEventListener('click', function () {
+      document.querySelectorAll('.hidden-work').forEach(function (photo) {
+        photo.classList.remove('hidden-work');
+      });
+      showMoreButton.style.display = 'none';
+    });
+
+    // Увеличение фотографий по нажатию
+    var photoView = document.getElementById('photoView');
+    var bigPhoto = document.getElementById('bigPhoto');
+    var closePhoto = document.getElementById('closePhoto');
+
+    document.querySelectorAll('.arch img, .ph img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        bigPhoto.src = this.src;
+        bigPhoto.alt = this.alt;
+        photoView.classList.add('active');
+        photoView.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function hidePhotoView() {
+      photoView.classList.remove('active');
+      photoView.setAttribute('aria-hidden', 'true');
+      bigPhoto.src = '';
+    }
+
+    closePhoto.addEventListener('click', hidePhotoView);
+
+    photoView.addEventListener('click', function (event) {
+      if (event.target === photoView) {
+        hidePhotoView();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        hidePhotoView();
+      }
+    });
+  </script>
+</body>
+
+</html>
